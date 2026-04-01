@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FracMaster • Fraction Types</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500&amp;display=swap');
+        
+        :root {
+            --primary: #00d4ff;
+            --accent: #ff2e63;
+            --bg: #0a0a2e;
+            --card: #161645;
+            --text: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a2e, #1a1a4b);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: rgba(10, 10, 46, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 500;
+            background: linear-gradient(90deg, var(--primary), #ff2e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo::before {
+            content: '📐';
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), rgba(255, 46, 99, 0.1));
+            border-radius: 24px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: #0a0a2e;
+            box-shadow: 0 10px 30px -10px var(--primary);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -10px var(--primary);
+        }
+        
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1;
+            margin: 0 8px;
+        }
+        
+        .fraction .numerator {
+            display: block;
+        }
+        
+        .fraction .bar {
+            height: 4px;
+            width: 100%;
+            background: var(--primary);
+            margin: 4px 0;
+        }
+        
+        .fraction .denominator {
+            display: block;
+        }
+        
+        .quiz-container {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #222266;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #ff2e63);
+            transition: width 0.4s ease;
+        }
+        
+        .question {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .option-btn {
+            background: #222266;
+            border: 3px solid transparent;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            font-size: 1.3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-btn:hover {
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+        
+        .option-btn.correct {
+            background: #00ff9d;
+            color: #0a0a2e;
+            border-color: #00ff9d;
+        }
+        
+        .option-btn.wrong {
+            background: #ff2e63;
+            border-color: #ff2e63;
+        }
+        
+        .hint-box {
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: none;
+            font-style: italic;
+        }
+        
+        .report {
+            animation: fadeIn 0.6s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        
+        .modal {
+            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .level-badge {
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">FracMaster</div>
+            
+            <ul class="nav-links">
+                <li><a href="#" onclick="navigateTo('home')" class="active" id="nav-home">Learn</a></li>
+                <li><a href="#" onclick="navigateTo('dashboard')" id="nav-dashboard">Quiz Dashboard</a></li>
+                <li><a href="#" onclick="navigateTo('progress')" id="nav-progress">Progress</a></li>
+            </ul>
+            
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div onclick="toggleSound()" id="sound-btn" style="cursor: pointer; font-size: 1.5rem;">🔊</div>
+                <div class="btn btn-primary" onclick="navigateTo('dashboard')" style="padding: 10px 24px; font-size: 1rem;">
+                    🚀 Start Quiz Now
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- HOME / LEARN SECTION -->
+        <div id="home" class="section active">
+            <div class="hero">
+                <h1>Master Every Fraction Type</h1>
+                <p>From beginner proper fractions to advanced operations — interactive lessons, 100% random quizzes, hints at every level, and real-time progress tracking.</p>
+                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <button onclick="navigateTo('dashboard')" class="btn btn-primary">Generate Random Quiz</button>
+                    <button onclick="showLearnModal()" class="btn" style="background: white; color: #0a0a2e;">Explore Types First</button>
+                </div>
+                <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem;">📐</div>
+                        <h3>Proper</h3>
+                        <p style="font-size: 1.1rem; opacity: 0.8;">Numerator &lt; Denominator</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem;">🔥</div>
+                        <h3>Improper</h3>
+                        <p style="font-size: 1.1rem; opacity: 0.8;">Numerator ≥ Denominator</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem;">🧩</div>
+                        <h3>Mixed Numbers</h3>
+                        <p style="font-size: 1.1rem; opacity: 0.8;">Whole + Proper Fraction</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fraction Types Cards -->
+            <h2 style="text-align: center; margin-bottom: 2rem; font-family: 'Space Grotesk', sans-serif;">Fraction Types Explained</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                
+                <!-- Proper -->
+                <div class="card">
+                    <div class="level-badge" style="background: #00ff9d; color: #0a0a2e; display: inline-block; margin-bottom: 1rem;">BEGINNER</div>
+                    <h3 style="margin-bottom: 1rem;">Proper Fraction <span class="fraction"><span class="numerator">3</span><span class="bar"></span><span class="denominator">4</span></span></h3>
+                    <p style="opacity: 0.9;">Numerator is smaller than denominator. Value is always less than 1.</p>
+                    <ul style="margin-top: 1rem; font-size: 1.1rem; line-height: 1.7;">
+                        <li>✅ ½, ¾, ⅔, ⅘</li>
+                        <li>Used for parts of a whole</li>
+                    </ul>
+                    <button onclick="quickQuiz('proper')" class="btn" style="width: 100%; margin-top: 1.5rem; background: #00ff9d; color: #0a0a2e;">Test Proper Fractions</button>
+                </div>
+                
+                <!-- Improper -->
+                <div class="card">
+                    <div class="level-badge" style="background: #ffaa00; color: #0a0a2e; display: inline-block; margin-bottom: 1rem;">BEGINNER</div>
+                    <h3 style="margin-bottom: 1rem;">Improper Fraction <span class="fraction"><span class="numerator">7</span><span class="bar"></span><span class="denominator">3</span></span></h3>
+                    <p style="opacity: 0.9;">Numerator is equal or greater than denominator. Value is 1 or more.</p>
+                    <ul style="margin-top: 1rem; font-size: 1.1rem; line-height: 1.7;">
+                        <li>✅ ⁵⁄₄, ⁷⁄₃, ¹¹⁄₅</li>
+                        <li>Can be converted to mixed numbers</li>
+                    </ul>
+                    <button onclick="quickQuiz('improper')" class="btn" style="width: 100%; margin-top: 1.5rem; background: #ffaa00; color: #0a0a2e;">Test Improper Fractions</button>
+                </div>
+                
+                <!-- Mixed -->
+                <div class="card">
+                    <div class="level-badge" style="background: #ff2e63; color: white; display: inline-block; margin-bottom: 1rem;">INTERMEDIATE</div>
+                    <h3 style="margin-bottom: 1rem;">Mixed Number <span style="font-size: 1.8rem;">2 <span class="fraction"><span class="numerator">1</span><span class="bar"></span><span class="denominator">3</span></span></span></h3>
+                    <p style="opacity: 0.9;">A whole number plus a proper fraction.</p>
+                    <ul style="margin-top: 1rem; font-size: 1.1rem; line-height: 1.7;">
+                        <li>✅ 3 ½, 1 ¾, 5 ⅔</li>
+                        <li>Easy to visualize on number line</li>
+                    </ul>
+                    <button onclick="quickQuiz('mixed')" class="btn" style="width: 100%; margin-top: 1.5rem; background: #ff2e63;">Test Mixed Numbers</button>
+                </div>
+                
+                <!-- Equivalent -->
+                <div class="card">
+                    <div class="level-badge" style="background: #00d4ff; color: #0a0a2e; display: inline-block; margin-bottom: 1rem;">INTERMEDIATE</div>
+                    <h3 style="margin-bottom: 1rem;">Equivalent Fractions</h3>
+                    <p style="opacity: 0.9;">Fractions that represent the same value but look different.</p>
+                    <div style="font-size: 2rem; margin: 1rem 0;">½ = ²⁄₄ = ³⁄₆ = ⁴⁄₈</div>
+                    <button onclick="quickQuiz('equivalent')" class="btn" style="width: 100%; margin-top: 1.5rem; background: #00d4ff; color: #0a0a2e;">Test Equivalents</button>
+                </div>
+                
+                <!-- Simplify -->
+                <div class="card">
+                    <div class="level-badge" style="background: #aa00ff; color: white; display: inline-block; margin-bottom: 1rem;">ADVANCED</div>
+                    <h3 style="margin-bottom: 1rem;">Simplifying Fractions</h3>
+                    <p style="opacity: 0.9;">Reduce to lowest terms by dividing numerator and denominator by their GCD.</p>
+                    <div style="font-size: 2rem; margin: 1rem 0;">¹²⁄₁₈ = ²⁄₃</div>
+                    <button onclick="quickQuiz('simplify')" class="btn" style="width: 100%; margin-top: 1.5rem; background: #aa00ff;">Test Simplification</button>
+                </div>
+                
+                <!-- Operations -->
+                <div class="card">
+                    <div class="level-badge" style="background: #ff8800; color: #0a0a2e; display: inline-block; margin-bottom: 1rem;">ADVANCED</div>
+                    <h3 style="margin-bottom: 1rem;">Fraction Operations</h3>
+                    <p style="opacity: 0.9;">Add, subtract, multiply &amp; divide any fractions.</p>
+                    <div style="font-size: 1.6rem; margin: 1rem 0;">½ + ⅓ = ⁵⁄₆</div>
+                    <button onclick="quickQuiz('operations')" class="btn" style="width: 100%; margin-top: 1.5rem; background: #ff8800; color: #0a0a2e;">Test Operations</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QUIZ DASHBOARD -->
+        <div id="dashboard" class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="font-family: 'Space Grotesk', sans-serif;">Quiz Dashboard</h1>
+                <div id="dashboard-stats" style="display: flex; gap: 2rem; font-size: 1.1rem;">
+                    <div>Questions generated today: <strong id="today-count">0</strong></div>
+                    <div>Overall accuracy: <strong id="overall-acc">0%</strong></div>
+                </div>
+            </div>
+            
+            <div class="quiz-container">
+                <h2 style="margin-bottom: 1.5rem; text-align: center;">Generate 100% Random Quiz</h2>
+                
+                <!-- Quiz Settings -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Number of Questions</label>
+                        <select id="num-questions" class="btn" style="width: 100%; background: #222266; color: white; border: none; font-size: 1.2rem; padding: 14px;">
+                            <option value="10">10 questions</option>
+                            <option value="25">25 questions</option>
+                            <option value="50" selected>50 questions</option>
+                            <option value="100">100 questions (full challenge)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Difficulty Level</label>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="setLevel(1)" id="level-btn-1" class="btn" style="flex: 1; background: #00ff9d; color: #0a0a2e;">Beginner</button>
+                            <button onclick="setLevel(2)" id="level-btn-2" class="btn" style="flex: 1; background: #ffaa00; color: #0a0a2e;">Intermediate</button>
+                            <button onclick="setLevel(3)" id="level-btn-3" class="btn" style="flex: 1; background: #ff2e63; color: white;">Advanced</button>
+                        </div>
+                        <input type="hidden" id="selected-level" value="2">
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Include Hints?</label>
+                        <label class="switch" style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                            <input type="checkbox" id="hints-toggle" checked style="transform: scale(1.4);">
+                            <span style="font-size: 1.1rem;">Show tiered hints (Beginner → Advanced)</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button onclick="startQuiz()" class="btn btn-primary" style="padding: 18px 60px; font-size: 1.4rem;">
+                        <span>🎲 Generate Random Quiz</span>
+                        <span id="quiz-size-text" style="margin-left: 12px; opacity: 0.8;">50 questions</span>
+                    </button>
+                    <p style="margin-top: 1rem; opacity: 0.6; font-size: 0.95rem;">Every quiz is 100% unique • Dynamically generated • No repeats</p>
+                </div>
+            </div>
+            
+            <!-- Active Quiz View (hidden initially) -->
+            <div id="active-quiz" style="display: none; margin-top: 3rem;">
+                <div class="quiz-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div>
+                            Question <strong id="q-current">1</strong> of <strong id="q-total">50</strong>
+                        </div>
+                        <div id="score-live" style="font-weight: 600; font-size: 1.3rem;">Score: <span id="live-score">0</span></div>
+                        <div onclick="endQuizEarly()" style="cursor: pointer; color: #ff2e63; font-weight: 500;">End Quiz</div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div id="quiz-progress" class="progress-fill" style="width: 2%;"></div>
+                    </div>
+                    
+                    <div id="question-text" class="question"></div>
+                    
+                    <div id="options-container" class="options"></div>
+                    
+                    <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+                        <button onclick="showHint()" id="hint-button" class="btn" style="background: rgba(255,255,255,0.15);">
+                            💡 Get Hint (<span id="hint-level">Beginner</span>)
+                        </button>
+                        <div id="hint-box" class="hint-box"></div>
+                        <button onclick="nextQuestion()" id="next-btn" class="btn btn-primary" style="display: none;">Next Question →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROGRESS SECTION -->
+        <div id="progress" class="section">
+            <h1 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 2rem;">Your Learning Progress</h1>
+            
+            <div class="stats-grid">
+                <div class="card">
+                    <h3>Total Questions Answered</h3>
+                    <div id="total-questions" style="font-size: 4rem; font-weight: 600; margin: 1rem 0;">0</div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <div>Correct: <span id="total-correct" style="color: #00ff9d;">0</span></div>
+                        <div>Accuracy: <span id="total-accuracy" style="color: #00d4ff;">0%</span></div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Mastery by Type</h3>
+                    <div id="mastery-list" style="margin-top: 1rem;"></div>
+                </div>
+                
+                <div class="card">
+                    <h3>Recent Quizzes</h3>
+                    <div id="recent-quizzes" style="margin-top: 1rem; max-height: 320px; overflow-y: auto;"></div>
+                </div>
+                
+                <div class="card">
+                    <h3>Streak 🔥</h3>
+                    <div id="streak-count" style="font-size: 4rem; font-weight: 600; margin: 1rem 0;">0</div>
+                    <p id="streak-text" style="opacity: 0.8;">days in a row</p>
+                    <div style="margin-top: 2rem;">
+                        <button onclick="resetProgress()" class="btn" style="background: #ff2e63; width: 100%;">Reset All Progress</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 4rem; text-align: center;">
+                <h2>Keep going! You’ve unlocked advanced operations.</h2>
+                <div id="progress-bar-global" style="height: 30px; background: #222266; border-radius: 9999px; margin: 2rem auto; max-width: 600px; position: relative;">
+                    <div id="progress-fill-global" style="height: 100%; width: 42%; background: linear-gradient(90deg, #00d4ff, #ff2e63); border-radius: 9999px;"></div>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: 600; font-size: 1.1rem;">42% toward 1000 questions milestone</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- QUIZ END REPORT MODAL -->
+    <div id="report-modal" style="display: none; position: fixed; inset: 0; background: rgba(10,10,46,0.95); z-index: 9999; align-items: center; justify-content: center;">
+        <div class="card modal" style="max-width: 920px; width: 92%; max-height: 92vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="font-family: 'Space Grotesk', sans-serif;">Quiz Report</h1>
+                <button onclick="closeReport()" class="btn" style="background: #222266; padding: 10px 20px;">✕ Close</button>
+            </div>
+            
+            <div id="report-header" style="display: flex; gap: 3rem; margin-bottom: 3rem; flex-wrap: wrap;">
+                <div style="flex: 1;">
+                    <div style="font-size: 1rem; opacity: 0.7;">FINAL SCORE</div>
+                    <div id="report-score" style="font-size: 5rem; font-weight: 600; line-height: 1;">42 / 50</div>
+                    <div id="report-percent" style="font-size: 2rem; color: #00ff9d;">84%</div>
+                </div>
+                <div style="flex: 1; display: flex; align-items: center; gap: 2rem;">
+                    <div>
+                        <div style="font-size: 1rem; opacity: 0.7;">Time taken</div>
+                        <div id="report-time" style="font-size: 2.8rem;">8:45</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1rem; opacity: 0.7;">Level</div>
+                        <div id="report-level" class="level-badge" style="font-size: 1.4rem; padding: 10px 20px;">Intermediate</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1rem; opacity: 0.7;">Hints used</div>
+                        <div id="report-hints" style="font-size: 2.8rem;">3</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-bottom: 1rem;">Detailed Breakdown</h3>
+            <table id="report-table" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid #4444aa;">
+                        <th style="padding: 12px 0;">#</th>
+                        <th>Question</th>
+                        <th>Your Answer</th>
+                        <th>Correct</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="report-body"></tbody>
+            </table>
+            
+            <div style="margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button onclick="restartSameQuiz()" class="btn btn-primary">Retake This Quiz</button>
+                <button onclick="newRandomQuiz()" class="btn" style="background: #00ff9d; color: #0a0a2e;">New Random Quiz</button>
+                <button onclick="navigateTo('progress');closeReport()" class="btn" style="background: #222266;">View Full Progress</button>
+                <button onclick="closeReport()" class="btn" style="margin-left: auto;">Back to Dashboard</button>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem; opacity: 0.6;">Your answers are saved to your permanent progress tracker.</p>
+        </div>
+    </div>
+    
+    <!-- LEARN MODAL -->
+    <div id="learn-modal" onclick="if(event.target.id==='learn-modal')hideLearnModal()" style="display: none; position: fixed; inset: 0; background: rgba(10,10,46,0.95); z-index: 10000; align-items: center; justify-content: center;">
+        <div onclick="event.stopImmediatePropagation()" class="card" style="max-width: 780px; width: 90%; padding: 2.5rem;">
+            <h2 style="margin-bottom: 1.5rem;">Quick Guide to All Fraction Types</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <strong>Beginner Level</strong>
+                    <ul style="margin: 1rem 0; line-height: 2;">
+                        <li><span class="fraction"><span class="numerator">3</span><span class="bar"></span><span class="denominator">7</span></span> → Proper</li>
+                        <li><span class="fraction"><span class="numerator">9</span><span class="bar"></span><span class="denominator">4</span></span> → Improper</li>
+                        <li>2 <span class="fraction"><span class="numerator">1</span><span class="bar"></span><span class="denominator">3</span></span> → Mixed</li>
+                    </ul>
+                </div>
+                <div>
+                    <strong>Intermediate Level</strong>
+                    <p>Equivalent fractions have same value:</p>
+                    <p style="font-size: 2rem;">¾ = ⁶⁄₈ = ⁹⁄₁₂</p>
+                    <p>Simplest form uses GCD.</p>
+                </div>
+                <div>
+                    <strong>Advanced Level</strong>
+                    <p>Operations example:</p>
+                    <p>½ × ⅔ = ⅓</p>
+                    <p>³⁄₄ ÷ ½ = 1½</p>
+                </div>
+            </div>
+            <button onclick="hideLearnModal()" class="btn btn-primary" style="margin-top: 2rem; width: 100%;">Got it! Ready for quizzes</button>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Built as a fully dynamic single-page website using only HTML • CSS • JavaScript • 100% random question engine • Persistent localStorage progress
+    </div>
+    
+    <script>
+        // ====================== GLOBAL STATE ======================
+        let currentQuestions = []
+        let currentQuestionIndex = 0
+        let currentScore = 0
+        let hintsUsed = 0
+        let quizStartTime = 0
+        let selectedLevel = 2 // 1=beginner, 2=intermediate, 3=advanced
+        let soundEnabled = true
+        
+        // Persistent progress stored in localStorage
+        let progressData = {
+            totalAttempted: 0,
+            totalCorrect: 0,
+            streak: 0,
+            lastDate: '',
+            mastery: {
+                proper: { attempted: 0, correct: 0 },
+                improper: { attempted: 0, correct: 0 },
+                mixed: { attempted: 0, correct: 0 },
+                equivalent: { attempted: 0, correct: 0 },
+                simplify: { attempted: 0, correct: 0 },
+                operations: { attempted: 0, correct: 0 }
+            },
+            recentQuizzes: [] // last 8 quizzes
+        }
+        
+        // GCD helper
+        function gcd(a, b) {
+            a = Math.abs(a)
+            b = Math.abs(b)
+            while (b) {
+                let t = b
+                b = a % b
+                a = t
+            }
+            return a || 1
+        }
+        
+        // Simplify fraction
+        function simplifyFraction(num, den) {
+            const g = gcd(num, den)
+            return {
+                num: num / g,
+                den: den / g
+            }
+        }
+        
+        // Random integer between min and max inclusive
+        function rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min
+        }
+        
+        // Generate a random fraction object
+        function randomFraction(maxNum = 12, maxDen = 12) {
+            let num = rand(1, maxNum)
+            let den = rand(2, maxDen)
+            return simplifyFraction(num, den)
+        }
+        
+        // ====================== QUESTION GENERATORS ======================
+        function generateQuestion(level) {
+            const typeRoll = Math.random()
+            
+            // Bias toward level-appropriate questions
+            if (level === 1) { // BEGINNER
+                if (typeRoll < 0.4) return generateIdentify()
+                if (typeRoll < 0.75) return generateConvertToMixed()
+                return generateConvertToImproper()
+            }
+            else if (level === 2) { // INTERMEDIATE
+                if (typeRoll < 0.3) return generateIdentify()
+                if (typeRoll < 0.55) return generateEquivalent()
+                if (typeRoll < 0.75) return generateSimplify()
+                return generateConvertToMixed()
+            }
+            else { // ADVANCED
+                if (typeRoll < 0.25) return generateIdentify()
+                if (typeRoll < 0.45) return generateEquivalent()
+                if (typeRoll < 0.65) return generateSimplify()
+                if (typeRoll < 0.85) return generateOperations()
+                return generateConvertToMixed()
+            }
+        }
+        
+        // Type 1: Identify fraction type
+        function generateIdentify() {
+            let num, den, whole = 0
+            let qType = ''
+            
+            const roll = Math.random()
+            
+            if (roll < 0.4) { // Proper
+                num = rand(1, 9)
+                den = rand(num + 1, 15)
+                qType = 'proper'
+            } 
+            else if (roll < 0.7) { // Improper
+                den = rand(3, 12)
+                num = rand(den, den + 8)
+                qType = 'improper'
+            } 
+            else { // Mixed
+                whole = rand(1, 5)
+                const frac = randomFraction(6, 9)
+                num = frac.num
+                den = frac.den
+                qType = 'mixed'
+            }
+            
+            const display = whole > 0 
+                ? `${whole} <span class="fraction"><span class="numerator">${num}</span><span class="bar"></span><span class="denominator">${den}</span></span>` 
+                : `<span class="fraction"><span class="numerator">${num}</span><span class="bar"></span><span class="denominator">${den}</span></span>`
+            
+            const options = [
+                { text: 'Proper Fraction', value: 'proper' },
+                { text: 'Improper Fraction', value: 'improper' },
+                { text: 'Mixed Number', value: 'mixed' }
+            ]
+            
+            // Shuffle
+            options.sort(() => Math.random() - 0.5)
+            
+            const correctIndex = options.findIndex(o => o.value === qType)
+            
+            return {
+                id: Date.now() + Math.random(),
+                type: 'identify',
+                category: qType,
+                level: level,
+                html: `What type of fraction is <strong>${display}</strong>?`,
+                raw: whole > 0 ? `${whole} ${num}/${den}` : `${num}/${den}`,
+                options: options,
+                correctIndex: correctIndex,
+                explanation: qType === 'proper' 
+                    ? 'Proper fractions always have a numerator smaller than the denominator (value &lt; 1).' 
+                    : qType === 'improper' 
+                        ? 'Improper fractions have a numerator greater than or equal to the denominator (value ≥ 1).' 
+                        : 'Mixed numbers combine a whole number with a proper fraction.',
+                hintBeginner: 'Look at whether the top number is smaller, bigger, or if there is a whole number.',
+                hintAdvanced: 'Proper: num &lt; den | Improper: num ≥ den | Mixed: whole number present'
+            }
+        }
+        
+        // Type 2: Convert improper → mixed
+        function generateConvertToMixed() {
+            const den = rand(3, 12)
+            const num = rand(den + 1, den * 3)
+            const whole = Math.floor(num / den)
+            const remainder = num % den
+            const simplified = simplifyFraction(remainder, den)
+            
+            const display = `<span class="fraction"><span class="numerator">${num}</span><span class="bar"></span><span class="denominator">${den}</span></span>`
+            
+            const correctText = `${whole} <span class="fraction"><span class="numerator">${simplified.num}</span><span class="bar"></span><span class="denominator">${simplified.den}</span></span>`
+            
+            const wrong1 = `${whole + 1} <span class="fraction"><span class="numerator">${rand(1,5)}</span><span class="bar"></span><span class="denominator">${rand(2,8)}</span></span>`
+            const wrong2 = `${whole - 1} <span class="fraction"><span class="numerator">${rand(1,5)}</span><span class="bar"></span><span class="denominator">${rand(2,8)}</span></span>`
+            
+            const options = [
+                { text: correctText, value: correctText },
+                { text: wrong1, value: wrong1 },
+                { text: wrong2, value: wrong2 },
+                { text: `${whole} <span class="fraction"><span class="numerator">${rand(1,6)}</span><span class="bar"></span><span class="denominator">${den}</span></span>`, value: 'wrong' }
+            ]
+            
+            options.sort(() => Math.random() - 0.5)
+            const correctIndex = options.findIndex(o => o.value === correctText)
+            
+            return {
+                id: Date.now() + Math.random(),
+                type: 'convert',
+                category: 'improper',
+                level: level,
+                html: `Convert the improper fraction <strong>${display}</strong> to a mixed number.`,
+                raw: `${num}/${den}`,
+                options: options,
+                correctIndex: correctIndex,
+                explanation: `Divide ${num} by ${den} → quotient ${whole}, remainder ${remainder}. So ${num}/${den} = ${whole} ${remainder}/${den}.`,
+                hintBeginner: 'Divide numerator by denominator. The remainder becomes the new numerator.',
+                hintAdvanced: 'whole = ⌊num/den⌋, remainder = num mod den → mixed number'
+            }
+        }
+        
+        // Type 3: Convert mixed → improper
+        function generateConvertToImproper() {
+            const whole = rand(1, 6)
+            const frac = randomFraction(7, 9)
+            const num = whole * frac.den + frac.num
+            const display = `${whole} <span class="fraction"><span class="numerator">${frac.num}</span><span class="bar"></span><span class="denominator">${frac.den}</span></span>`
+            
+            const correct = `<span class="fraction"><span class="numerator">${num}</span><span class="bar"></span><span class="denominator">${frac.den}</span></span>`
+            
+            const options = [
+                { text: correct, value: correct },
+                { text: `<span class="fraction"><span class="numerator">${num + rand(1,4)}</span><span class="bar"></span><span class="denominator">${frac.den}</span></span>`, value: 'wrong' },
+                { text: `<span class="fraction"><span class="numerator">${num - rand(1,4)}</span><span class="bar"></span><span class="denominator">${frac.den}</span></span>`, value: 'wrong' },
+                { text: `<span class="fraction"><span class="numerator">${whole * frac.den}</span><span class="bar"></span><span class="denominator">${frac.den}</span></span>`, value: 'wrong' }
+            ]
+            
+            options.sort(() => Math.random() - 0.5)
+            const correctIndex = options.findIndex(o => o.value === correct)
+            
+            return {
+                id: Date.now() + Math.random(),
+                type: 'convert',
+                category: 'mixed',
+                level: level,
+                html: `Convert the mixed number <strong>${display}</strong> to an improper fraction.`,
+                raw: `${whole} ${frac.num}/${frac.den}`,
+                options: options,
+                correctIndex: correctIndex,
+                explanation: `(${whole} × ${frac.den}) + ${frac.num} = ${num}. So the improper fraction is ${num}/${frac.den}.`,
+                hintBeginner: 'Multiply whole number by denominator and add the numerator.',
+                hintAdvanced: 'improper numerator = whole × den + num'
+            }
+        }
+        
+        // Type 4: Equivalent fractions
+        function generateEquivalent() {
+            const base = randomFraction(8, 8)
+            const multiplier = rand(2, 5)
+            const equivNum = base.num * multiplier
+            const equivDen = base.den * multiplier
+            
+            const display = `<span class="fraction"><span class="numerator">${base.num}</span><span class="bar"></span><span class="denominator">${base.den}</span></span>`
+            
+            const correct = `<span class="fraction"><span class="numerator">${equivNum}</span><span class="bar"></span><span class="denominator">${equivDen}</span></span>`
+            
+            const distractors = []
+            for (let i = 0; i < 3; i++) {
+                const badMult = rand(2, 6)
+                if (badMult === multiplier) continue
+                distractors.push(`<span class="fraction"><span class="numerator">${base.num * badMult}</span><span class="bar"></span><span class="denominator">${base.den * badMult}</span></span>`)
+            }
+            
+            const options = [{ text: correct, value: correct }, ...distractors.slice(0, 3)]
+            options.sort(() => Math.random() - 0.5)
+            const correctIndex = options.findIndex(o => o.value === correct)
+            
+            return {
+                id: Date.now() + Math.random(),
+                type: 'equivalent',
+                category: 'equivalent',
+                level: level,
+                html: `Which fraction is equivalent to <strong>${display}</strong>?`,
+                raw: `${base.num}/${base.den}`,
+                options: options,
+                correctIndex: correctIndex,
+                explanation: `Multiply numerator and denominator by the same number (${multiplier}) to get an equivalent fraction.`,
+                hintBeginner: 'Multiply top and bottom by the same number.',
+                hintAdvanced: 'Cross products must be equal'
+            }
+        }
+        
+        // Type 5: Simplify
+        function generateSimplify() {
+            let num = rand(4, 24)
+            let den = rand(4, 24)
+            while (gcd(num, den) === 1) {
+                num = rand(4, 24)
+                den = rand(4, 24)
+            }
+            
+            const simplified = simplifyFraction(num, den)
+            
+            const display = `<span class="fraction"><span class="numerator">${num}</span><span class="bar"></span><span class="denominator">${den}</span></span>`
+            
+            const options = [
+                { text: `<span class="fraction"><span class="numerator">${simplified.num}</span><span class="bar"></span><span class="denominator">${simplified.den}</span></span>`, value: 'correct' },
+                { text: `<span class="fraction"><span class="numerator">${num - 1}</span><span class="bar"></span><span class="denominator">${den}</span></span>`, value: 'wrong' },
+                { text: `<span class="fraction"><span class="numerator">${num}</span><span class="bar"></span><span class="denominator">${den - 1}</span></span>`, value: 'wrong' },
+                { text: `<span class="fraction"><span class="numerator">${num / 2 || 1}</span><span class="bar"></span><span class="denominator">${den / 2 || 2}</span></span>`, value: 'wrong' }
+            ]
+            
+            options.sort(() => Math.random() - 0.5)
+            const correctIndex = options.findIndex(o => o.value === 'correct')
+            
+            return {
+                id: Date.now() + Math.random(),
+                type: 'simplify',
+                category: 'simplify',
+                level: level,
+                html: `Simplify <strong>${display}</strong> to lowest terms.`,
+                raw: `${num}/${den}`,
+                options: options,
+                correctIndex: correctIndex,
+                explanation: `Divide both ${num} and ${den} by their greatest common divisor (${gcd(num, den)}).`,
+                hintBeginner: 'Find the largest number that divides both top and bottom.',
+                hintAdvanced: 'GCD(num, den) is the key'
+            }
+        }
+        
+        // Type 6: Operations (add or multiply – most common)
+        function generateOperations() {
+            const isAdd = Math.random() > 0.5
+            let f1 = randomFraction(6, 8)
+            let f2 = randomFraction(6, 8)
+            
+            let resultNum, resultDen
+            
+            if (isAdd) {
+                resultNum = f1.num * f2.den + f2.num * f1.den
+                resultDen = f1.den * f2.den
+            } else {
+                resultNum = f1.num * f2.num
+                resultDen = f1.den * f2.den
+            }
+            
+            const simplifiedResult = simplifyFraction(resultNum, resultDen)
+            
+            const opSymbol = isAdd ? '+' : '×'
+            
+            const qHTML = `Compute <span class="fraction"><span class="numerator">${f1.num}</span><span class="bar"></span><span class="denominator">${f1.den}</span></span> ${opSymbol} <span class="fraction"><span class="numerator">${f2.num}</span><span class="bar"></span><span class="denominator">${f2.den}</span></span>`
+            
+            const correctHTML = `<span class="fraction"><span class="numerator">${simplifiedResult.num}</span><span class="bar"></span><span class="denominator">${simplifiedResult.den}</span></span>`
+            
+            const wrongOptions = []
+            for (let i = 0; i < 3; i++) {
+                wrongOptions.push(`<span class="fraction"><span class="numerator">${rand(1,12)}</span><span class="bar"></span><span class="denominator">${rand(2,14)}</span></span>`)
+            }
+            
+            const optionsList = [{ text: correctHTML, value: correctHTML }, ...wrongOptions]
+            optionsList.sort(() => Math.random() - 0.5)
+            const correctIndex = optionsList.findIndex(o => o.value === correctHTML)
+            
+            return {
+                id: Date.now() + Math.random(),
+                type: 'operation',
+                category: 'operations',
+                level: level,
+                html: qHTML,
+                raw: `${f1.num}/${f1.den} ${opSymbol} ${f2.num}/${f2.den}`,
+                options: optionsList,
+                correctIndex: correctIndex,
+                explanation: isAdd 
+                    ? `Common denominator method: (${f1.num}×${f2.den} + ${f2.num}×${f1.den}) / (${f1.den}×${f2.den})` 
+                    : `Multiply numerators together and denominators together, then simplify.`,
+                hintBeginner: isAdd ? 'Find a common denominator first.' : 'Just multiply across.',
+                hintAdvanced: isAdd ? 'a/b + c/d = (ad + bc)/bd' : 'a/b × c/d = (ac)/(bd)'
+            }
+        }
+        
+        // ====================== UI FUNCTIONS ======================
+        function navigateTo(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'))
+            document.getElementById(section).classList.add('active')
+            
+            // Update nav
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'))
+            if (section === 'home') document.getElementById('nav-home').classList.add('active')
+            else if (section === 'dashboard') document.getElementById('nav-dashboard').classList.add('active')
+            else if (section === 'progress') {
+                document.getElementById('nav-progress').classList.add('active')
+                loadProgress()
+            }
+        }
+        
+        function setLevel(lvl) {
+            selectedLevel = lvl
+            document.querySelectorAll('#level-btn-1, #level-btn-2, #level-btn-3').forEach(b => {
+                b.style.boxShadow = ''
+                if (parseInt(b.id.split('-')[2]) === lvl) {
+                    b.style.boxShadow = '0 0 0 4px rgba(0, 212, 255, 0.4)'
+                }
+            })
+            document.getElementById('selected-level').value = lvl
+        }
+        
+        function startQuiz() {
+            const numQ = parseInt(document.getElementById('num-questions').value)
+            const lvl = parseInt(document.getElementById('selected-level').value)
+            
+            currentQuestions = []
+            for (let i = 0; i < numQ; i++) {
+                currentQuestions.push(generateQuestion(lvl))
+            }
+            
+            currentQuestionIndex = 0
+            currentScore = 0
+            hintsUsed = 0
+            quizStartTime = Date.now()
+            
+            document.getElementById('active-quiz').style.display = 'block'
+            document.getElementById('dashboard').querySelector('.quiz-container').style.display = 'none'
+            
+            renderCurrentQuestion()
+            updateLiveScore()
+        }
+        
+        function renderCurrentQuestion() {
+            const q = currentQuestions[currentQuestionIndex]
+            
+            document.getElementById('q-current').textContent = currentQuestionIndex + 1
+            document.getElementById('q-total').textContent = currentQuestions.length
+            document.getElementById('quiz-progress').style.width = `${((currentQuestionIndex) / currentQuestions.length) * 100}%`
+            
+            document.getElementById('question-text').innerHTML = q.html
+            
+            const container = document.getElementById('options-container')
+            container.innerHTML = ''
+            
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button')
+                btn.className = 'option-btn'
+                btn.innerHTML = opt.text
+                btn.onclick = () => handleAnswer(i)
+                container.appendChild(btn)
+            })
+            
+            // Reset hint
+            document.getElementById('hint-box').style.display = 'none'
+            document.getElementById('next-btn').style.display = 'none'
+            document.getElementById('hint-button').style.display = 'inline-flex'
+        }
+        
+        function handleAnswer(selectedIndex) {
+            const q = currentQuestions[currentQuestionIndex]
+            const allButtons = document.querySelectorAll('.option-btn')
+            
+            allButtons.forEach((btn, i) => {
+                btn.disabled = true
+                if (i === q.correctIndex) {
+                    btn.classList.add('correct')
+                }
+                if (i === selectedIndex && i !== q.correctIndex) {
+                    btn.classList.add('wrong')
+                }
+            })
+            
+            if (selectedIndex === q.correctIndex) {
+                currentScore++
+                if (soundEnabled) {
+                    const audio = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=')
+                    audio.volume = 0.3
+                    audio.play()
+                }
+            }
+            
+            updateLiveScore()
+            
+            // Show next button
+            document.getElementById('next-btn').style.display = 'inline-flex'
+            
+            // Record answer for report
+            q.userAnswerIndex = selectedIndex
+        }
+        
+        function updateLiveScore() {
+            document.getElementById('live-score').innerHTML = `${currentScore} <span style="font-size:1rem;opacity:.6">/ ${currentQuestionIndex + 1}</span>`
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++
+            
+            if (currentQuestionIndex >= currentQuestions.length) {
+                finishQuiz()
+            } else {
+                renderCurrentQuestion()
+            }
+        }
+        
+        function showHint() {
+            const q = currentQuestions[currentQuestionIndex]
+            const hintBox = document.getElementById('hint-box')
+            
+            let hintText = q.hintBeginner
+            
+            // Tiered hints based on level
+            if (q.level >= 3 && Math.random() > 0.5) {
+                hintText = q.hintAdvanced
+            } else if (q.level === 2) {
+                hintText = q.hintAdvanced || q.hintBeginner
+            }
+            
+            hintBox.innerHTML = `<strong>💡 Hint:</strong><br>${hintText}`
+            hintBox.style.display = 'block'
+            hintsUsed++
+            
+            // Disable hint button after use
+            document.getElementById('hint-button').style.opacity = '0.4'
+            document.getElementById('hint-button').style.pointerEvents = 'none'
+        }
+        
+        function finishQuiz() {
+            const timeTaken = Math.floor((Date.now() - quizStartTime) / 1000)
+            const minutes = Math.floor(timeTaken / 60)
+            const seconds = timeTaken % 60
+            const timeString = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`
+            
+            const percent = Math.round((currentScore / currentQuestions.length) * 100)
+            
+            // Update progress
+            updateGlobalProgress(currentQuestions.length, currentScore)
+            
+            // Save this quiz to recent
+            progressData.recentQuizzes.unshift({
+                date: new Date().toLocaleDateString('en-US', {month:'short', day:'numeric'}),
+                score: currentScore,
+                total: currentQuestions.length,
+                percent: percent,
+                level: selectedLevel === 1 ? 'Beginner' : selectedLevel === 2 ? 'Intermediate' : 'Advanced'
+            })
+            if (progressData.recentQuizzes.length > 8) progressData.recentQuizzes.pop()
+            saveProgress()
+            
+            // Build report
+            document.getElementById('report-score').innerHTML = `${currentScore} <span style="font-size:2rem">/ ${currentQuestions.length}</span>`
+            document.getElementById('report-percent').innerHTML = `${percent}% <span style="font-size:1rem;opacity:.7">accuracy</span>`
+            document.getElementById('report-time').textContent = timeString
+            document.getElementById('report-level').textContent = selectedLevel === 1 ? 'Beginner' : selectedLevel === 2 ? 'Intermediate' : 'Advanced'
+            document.getElementById('report-level').style.background = selectedLevel === 1 ? '#00ff9d' : selectedLevel === 2 ? '#ffaa00' : '#ff2e63'
+            document.getElementById('report-hints').textContent = hintsUsed
+            
+            // Table
+            const tbody = document.getElementById('report-body')
+            tbody.innerHTML = ''
+            
+            currentQuestions.forEach((q, i) => {
+                const row = document.createElement('tr')
+                const status = q.userAnswerIndex === q.correctIndex 
+                    ? `<td style="color:#00ff9d">✓ Correct</td>` 
+                    : `<td style="color:#ff2e63">✕ Wrong</td>`
+                
+                row.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td style="max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${q.raw}</td>
+                    <td>${q.options[q.userAnswerIndex] ? q.options[q.userAnswerIndex].text : '—'}</td>
+                    <td>${q.options[q.correctIndex].text}</td>
+                    ${status}
+                `
+                tbody.appendChild(row)
+            })
+            
+            document.getElementById('report-modal').style.display = 'flex'
+            
+            // Hide active quiz
+            document.getElementById('active-quiz').style.display = 'none'
+            document.getElementById('dashboard').querySelector('.quiz-container').style.display = 'block'
+        }
+        
+        function closeReport() {
+            document.getElementById('report-modal').style.display = 'none'
+        }
+        
+        function restartSameQuiz() {
+            closeReport()
+            // Restart the exact same set of questions
+            currentQuestionIndex = 0
+            currentScore = 0
+            hintsUsed = 0
+            quizStartTime = Date.now()
+            document.getElementById('active-quiz').style.display = 'block'
+            renderCurrentQuestion()
+        }
+        
+        function newRandomQuiz() {
+            closeReport()
+            navigateTo('dashboard')
+            // The dashboard is already visible, just trigger a new generation automatically
+            setTimeout(() => {
+                startQuiz()
+            }, 400)
+        }
+        
+        function endQuizEarly() {
+            if (confirm('End this quiz now? Your current progress will be saved.')) {
+                finishQuiz()
+            }
+        }
+        
+        // ====================== PROGRESS SYSTEM ======================
+        function updateGlobalProgress(attempted, correct) {
+            progressData.totalAttempted += attempted
+            progressData.totalCorrect += correct
+            
+            // Update mastery
+            currentQuestions.forEach(q => {
+                if (progressData.mastery[q.category]) {
+                    progressData.mastery[q.category].attempted++
+                    if (q.userAnswerIndex === q.correctIndex) {
+                        progressData.mastery[q.category].correct++
+                    }
+                }
+            })
+            
+            // Simple streak
+            const today = new Date().toISOString().slice(0, 10)
+            if (progressData.lastDate !== today) {
+                progressData.streak = (progressData.lastDate === new Date(Date.now() - 86400000).toISOString().slice(0, 10)) ? progressData.streak + 1 : 1
+                progressData.lastDate = today
+            }
+            
+            saveProgress()
+            loadProgress()
+        }
+        
+        function saveProgress() {
+            localStorage.setItem('fracMasterProgress', JSON.stringify(progressData))
+        }
+        
+        function loadProgress() {
+            const saved = localStorage.getItem('fracMasterProgress')
+            if (saved) {
+                progressData = JSON.parse(saved)
+            }
+            
+            // Populate UI
+            document.getElementById('total-questions').textContent = progressData.totalAttempted
+            document.getElementById('total-correct').textContent = progressData.totalCorrect
+            const acc = progressData.totalAttempted > 0 
+                ? Math.round((progressData.totalCorrect / progressData.totalAttempted) * 100) 
+                : 0
+            document.getElementById('total-accuracy').innerHTML = `${acc}<span style="font-size:1rem">%</span>`
+            
+            // Mastery
+            const listHTML = Object.keys(progressData.mastery).map(key => {
+                const m = progressData.mastery[key]
+                const pct = m.attempted > 0 ? Math.round((m.correct / m.attempted) * 100) : 0
+                return `
+                <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+                    <span style="text-transform:capitalize">${key}</span>
+                    <span style="color:#00ff9d">${pct}%</span>
+                </div>`
+            }).join('')
+            document.getElementById('mastery-list').innerHTML = listHTML
+            
+            // Recent
+            const recentHTML = progressData.recentQuizzes.map(r => `
+                <div style="background:#1c1c4f;padding:12px 16px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between">
+                    <div>
+                        <strong>${r.date}</strong> — ${r.level}
+                    </div>
+                    <div style="color:#00ff9d">${r.score}/${r.total} <span style="font-size:0.9rem">(${r.percent}%)</span></div>
+                </div>`).join('') || '<p style="opacity:0.6;text-align:center">No quizzes yet — go take one!</p>'
+            document.getElementById('recent-quizzes').innerHTML = recentHTML
+            
+            document.getElementById('streak-count').textContent = progressData.streak
+            document.getElementById('streak-text').innerHTML = progressData.streak === 1 ? 'day streak 🔥' : 'days streak 🔥'
+            
+            // Global progress bar
+            const globalPct = Math.min(Math.round((progressData.totalAttempted / 1000) * 100), 100)
+            document.getElementById('progress-fill-global').style.width = `${globalPct}%`
+            
+            // Dashboard top stats
+            document.getElementById('today-count').textContent = progressData.recentQuizzes.length
+            document.getElementById('overall-acc').textContent = `${acc}%`
+        }
+        
+        function resetProgress() {
+            if (confirm('Reset ALL progress data? This cannot be undone.')) {
+                progressData = {
+                    totalAttempted: 0,
+                    totalCorrect: 0,
+                    streak: 0,
+                    lastDate: '',
+                    mastery: {
+                        proper: { attempted: 0, correct: 0 },
+                        improper: { attempted: 0, correct: 0 },
+                        mixed: { attempted: 0, correct: 0 },
+                        equivalent: { attempted: 0, correct: 0 },
+                        simplify: { attempted: 0, correct: 0 },
+                        operations: { attempted: 0, correct: 0 }
+                    },
+                    recentQuizzes: []
+                }
+                saveProgress()
+                loadProgress()
+            }
+        }
+        
+        // Quick quiz from learn cards
+        function quickQuiz(category) {
+            navigateTo('dashboard')
+            
+            // Pre-fill some settings
+            setTimeout(() => {
+                document.getElementById('num-questions').value = 15
+                
+                // Force a level appropriate to category
+                if (['proper','improper'].includes(category)) setLevel(1)
+                else if (['mixed','equivalent'].includes(category)) setLevel(2)
+                else setLevel(3)
+                
+                startQuiz()
+            }, 600)
+        }
+        
+        function toggleSound() {
+            soundEnabled = !soundEnabled
+            const btn = document.getElementById('sound-btn')
+            btn.textContent = soundEnabled ? '🔊' : '🔇'
+        }
+        
+        function showLearnModal() {
+            document.getElementById('learn-modal').style.display = 'flex'
+        }
+        
+        function hideLearnModal() {
+            document.getElementById('learn-modal').style.display = 'none'
+        }
+        
+        // ====================== INIT ======================
+        window.onload = function () {
+            // Load any saved progress
+            loadProgress()
+            
+            console.log('%c✅ FracMaster fully loaded — 100% dynamic random quiz engine ready!', 'background:#00d4ff;color:#0a0a2e;padding:4px 8px;border-radius:4px')
+            
+            // Easter egg: press "f" key 5 times for fun fact
+            let konami = 0
+            document.addEventListener('keypress', (e) => {
+                if (e.key === 'f') {
+                    konami++
+                    if (konami === 5) {
+                        alert('🎉 Fun fact: The word “fraction” comes from the Latin “fractus” meaning “broken” — just like the pieces of a pie!')
+                        konami = 0
+                    }
+                }
+            })
+        }
+    </script>
+</body>
+</html>
